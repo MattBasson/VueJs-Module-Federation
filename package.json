@@ -1,0 +1,21 @@
+{
+  "name": "vue-module-federation",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/shell",
+    "packages/remote-conversation-history",
+    "packages/remote-chat-window",
+    "packages/remote-message-composer"
+  ],
+  "scripts": {
+    "start": "npm run build:remotes && concurrently -k -n conv,chat,composer,shell -c green,yellow,magenta,cyan \"npm run preview -w packages/remote-conversation-history\" \"npm run preview -w packages/remote-chat-window\" \"npm run preview -w packages/remote-message-composer\" \"npm run dev -w packages/shell\"",
+    "build:remotes": "concurrently \"npm run build -w packages/remote-conversation-history\" \"npm run build -w packages/remote-chat-window\" \"npm run build -w packages/remote-message-composer\"",
+    "preview:remotes": "concurrently -k \"npm run preview -w packages/remote-conversation-history\" \"npm run preview -w packages/remote-chat-window\" \"npm run preview -w packages/remote-message-composer\"",
+    "build": "npm run build:remotes && npm run build -w packages/shell",
+    "dev:shell": "npm run dev -w packages/shell"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
